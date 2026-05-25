@@ -1,0 +1,12 @@
+services:
+  frontend:
+    build: .
+    ports:
+      - "4200:80"
+    networks:
+      - guacamaya-net
+    restart: unless-stopped
+
+networks:
+  guacamaya-net:
+    external: true
