@@ -35,14 +35,7 @@ import { CartService } from './core/services/cart.service';
   Pagos
 </a>
 
-          <div class="nav-divider" *ngIf="isAdmin"></div>
-
-          <a routerLink="/admin"
-             routerLinkActive="active"
-             class="nav-link admin-link"
-             *ngIf="isAdmin">
-            Admin
-          </a>
+          
         </div>
 
         <div class="nav-user">
