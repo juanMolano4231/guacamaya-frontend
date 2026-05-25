@@ -12,22 +12,37 @@ import { CartService } from './core/services/cart.service';
     <div class="app-shell" [class.no-nav]="!isLoggedIn">
       <nav class="navbar" *ngIf="isLoggedIn">
         <div class="nav-brand">
-          <a routerLink="/products" class="brand-link">
+          <a [routerLink]="isAdmin ? '/admin/products' : '/products'" class="brand-link">
             <span class="brand-icon">🦜</span>
             <span class="brand-name">Guacamaya</span>
           </a>
         </div>
 
         <div class="nav-links">
-          <a routerLink="/products" routerLinkActive="active" class="nav-link">Productos</a>
-          <a routerLink="/cart" routerLinkActive="active" class="nav-link cart-link">
-            Carrito
-            <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
-          </a>
-          <a routerLink="/orders" routerLinkActive="active" class="nav-link">Pedidos</a>
-          <a routerLink="/payments" routerLinkActive="active" class="nav-link">Pagos</a>
+          <a [routerLink]="getProductsRoute()" routerLinkActive="active" class="nav-link">
+  Productos
+</a>
+
+<a [routerLink]="getCartRoute()" routerLinkActive="active" class="nav-link cart-link">
+  Carrito
+</a>
+
+<a [routerLink]="getOrdersRoute()" routerLinkActive="active" class="nav-link">
+  Pedidos
+</a>
+
+<a [routerLink]="getPaymentsRoute()" routerLinkActive="active" class="nav-link">
+  Pagos
+</a>
+
           <div class="nav-divider" *ngIf="isAdmin"></div>
-          <a routerLink="/admin" routerLinkActive="active" class="nav-link admin-link" *ngIf="isAdmin">Admin</a>
+
+          <a routerLink="/admin"
+             routerLinkActive="active"
+             class="nav-link admin-link"
+             *ngIf="isAdmin">
+            Admin
+          </a>
         </div>
 
         <div class="nav-user">
@@ -101,7 +116,8 @@ import { CartService } from './core/services/cart.service';
       color: #0d0f0e;
       font-size: 0.65rem;
       font-weight: 800;
-      width: 18px; height: 18px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -153,9 +169,11 @@ export class AppComponent implements OnInit {
     private authService: AuthService,
     private cartService: CartService,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit() {
+    this.authService.bootstrap();
+
     this.authService.currentUser$.subscribe(user => {
       this.isLoggedIn = !!user;
       this.isAdmin = user?.role === 'ADMIN';
@@ -165,10 +183,29 @@ export class AppComponent implements OnInit {
     this.cartService.cartCount$.subscribe(count => {
       this.cartCount = count;
     });
+
+    console.log('ADMIN CHECK', this.authService.isAdmin());
+    console.log('USER', this.authService.currentUser);
   }
 
   logout() {
     this.authService.logout();
     this.router.navigate(['/login']);
+  }
+
+  getProductsRoute() {
+    return this.isAdmin ? '/admin/products' : '/products';
+  }
+
+  getCartRoute() {
+    return this.isAdmin ? '/admin/carts' : '/cart';
+  }
+
+  getOrdersRoute() {
+    return this.isAdmin ? '/admin/orders' : '/orders';
+  }
+
+  getPaymentsRoute() {
+    return this.isAdmin ? '/admin/payments' : '/payments';
   }
 }

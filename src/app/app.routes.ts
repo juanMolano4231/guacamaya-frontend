@@ -2,9 +2,11 @@ import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
 import { guestGuard } from './core/guards/guest.guard';
+import { userOnlyGuard } from './core/guards/user.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/products', pathMatch: 'full' },
+
   {
     path: 'login',
     loadComponent: () => import('./features/auth/login/login.component').then(m => m.LoginComponent),
@@ -15,6 +17,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/register/register.component').then(m => m.RegisterComponent),
     canActivate: [guestGuard]
   },
+
   {
     path: 'products',
     loadComponent: () => import('./features/products/product-list/product-list.component').then(m => m.ProductListComponent),
@@ -25,26 +28,30 @@ export const routes: Routes = [
     loadComponent: () => import('./features/products/product-detail/product-detail.component').then(m => m.ProductDetailComponent),
     canActivate: [authGuard]
   },
+
+  // USER AREA ONLY
   {
     path: 'cart',
     loadComponent: () => import('./features/cart/cart.component').then(m => m.CartComponent),
-    canActivate: [authGuard]
+    canActivate: [authGuard, userOnlyGuard]
   },
   {
     path: 'orders',
     loadComponent: () => import('./features/orders/order-list/order-list.component').then(m => m.OrderListComponent),
-    canActivate: [authGuard]
+    canActivate: [authGuard, userOnlyGuard]
   },
   {
     path: 'orders/:id',
     loadComponent: () => import('./features/orders/order-detail/order-detail.component').then(m => m.OrderDetailComponent),
-    canActivate: [authGuard]
+    canActivate: [authGuard, userOnlyGuard]
   },
   {
     path: 'payments',
     loadComponent: () => import('./features/payments/payment-list/payment-list.component').then(m => m.PaymentListComponent),
-    canActivate: [authGuard]
+    canActivate: [authGuard, userOnlyGuard]
   },
+
+  // ADMIN AREA
   {
     path: 'admin',
     canActivate: [adminGuard],
@@ -66,11 +73,11 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/admin-carts/admin-carts.component').then(m => m.AdminCartsComponent)
       },
       {
-        path: '',
-        redirectTo: 'products',
-        pathMatch: 'full'
+        path: 'payments',
+        loadComponent: () => import('./features/admin/admin-payments/admin-payments.component').then(m => m.AdminPaymentsComponent)
       }
     ]
   },
+
   { path: '**', redirectTo: '/products' }
 ];

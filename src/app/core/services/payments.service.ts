@@ -8,7 +8,7 @@ import { environment } from '../../../environments/environment';
 export class PaymentsService {
   private readonly BASE = `${environment.gatewayUrl}/api`;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   createPayment(data: CreatePaymentRequest): Observable<Payment> {
     return this.http.post<Payment>(`${this.BASE}/payments`, data, { withCredentials: true });
@@ -24,5 +24,9 @@ export class PaymentsService {
 
   getPaymentsByOrder(orderId: number): Observable<Payment[]> {
     return this.http.get<Payment[]>(`${this.BASE}/orders/${orderId}/payments`, { withCredentials: true });
+  }
+
+  getPayments(): Observable<Payment[]> {
+    return this.http.get<Payment[]>(`${this.BASE}/payments`, { withCredentials: true });
   }
 }

@@ -126,15 +126,26 @@ export class LoginComponent {
   onSubmit() {
     this.submitted = true;
     if (this.form.invalid) return;
+
     this.loading = true;
     this.error = '';
 
     this.authService.login(this.form.value).subscribe({
       next: () => {
         this.authService.loadMe().subscribe({
-          next: () => {
+          next: (user) => {
+            this.loading = false;
             this.cartService.refreshCount();
-            this.router.navigate(['/products']);
+
+            if (user.role === 'ADMIN') {
+              this.router.navigate(['/admin/products']);
+            } else {
+              this.router.navigate(['/products']);
+            }
+          },
+          error: () => {
+            this.loading = false;
+            this.router.navigate(['/login']);
           }
         });
       },
